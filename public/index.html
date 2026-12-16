@@ -440,7 +440,7 @@ function CRM(){
   const customers=crmCustomers.map(c=>{
     const group=c.group_name||c.group||'New';
     const discount=c.discount_percent??c.discount??0;
-    const count=c.order_count??c.orders_count??c.orders??0;
+    const count=c.total_orders??c.order_count??c.orders_count??c.orders??0;
     const spent=c.total_spent??c.spent??0;
     return `<tr>
       <td><b>${esc(c.name||'Customer')}</b><br><span class="muted">${esc(c.email||'')}</span></td>

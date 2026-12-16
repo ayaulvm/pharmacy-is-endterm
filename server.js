@@ -599,7 +599,7 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   try {
     if (url.pathname.startsWith('/api/')) {
-      const b = ['POST', 'PUT'].includes(req.method) ? await readBody(req) : {};
+      const b = ['POST', 'PUT', 'PATCH'].includes(req.method) ? await readBody(req) : {};
       return send(res, 200, await api(req, url.pathname.slice(5).split('/').filter(Boolean), b));
     }
     if (url.pathname === '/' || url.pathname === '/index.html') return send(res, 200, fs.readFileSync(PAGE), 'text/html; charset=utf-8');
